@@ -11,7 +11,7 @@ async function startServer() {
  try {
         await connectDB();
         app.listen(PORT, () => {
-            logger.info({ port: PORT }, ResultTrack API running on port ${PORT});
+            logger.info({ port: PORT }, `ResultTrack API running on port ${PORT}`);
         });
 
     } catch (error) {
