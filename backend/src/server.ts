@@ -8,17 +8,16 @@ dotenv.config();
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
-app.listen(PORT, async () => {
-    logger.info({ port: PORT }, `ResultTrack API running on port ${PORT}`);
-
-    try {
+ try {
         await connectDB();
-        logger.info("Database connected");
-    } catch (error) {
-        logger.error({ err: error }, "Database connection failed");
-    }
-});
+        app.listen(PORT, () => {
+            logger.info({ port: PORT }, ResultTrack API running on port ${PORT});
+        });
 
+    } catch (error) {
+        logger.error({ err: error }, "Failed to start server");
+        process.exit(1);
+    }
 }
 
 startServer()
